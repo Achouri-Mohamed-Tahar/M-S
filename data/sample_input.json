@@ -1,0 +1,9 @@
+{
+    "yield_value": 20,
+    "yield_unit": "kt",
+    "latitude": 36.75,
+    "longitude": 3.04,
+    "altitude_m": 300,
+    "population_raster": "data/population.tif",
+    "value_mode": "count"
+}
