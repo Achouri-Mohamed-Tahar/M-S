@@ -5,6 +5,7 @@ from typing import Dict, Iterable, Literal, Tuple
 
 import numpy as np
 import rasterio
+from rasterio.errors import WindowError
 from rasterio.windows import Window, from_bounds
 
 ValueMode = Literal["count", "density"]
@@ -53,7 +54,10 @@ def _window_from_radius(
     raw_window = from_bounds(left, bottom, right, top, dataset.transform)
 
     full_window = Window(0, 0, dataset.width, dataset.height)
-    clipped_window = raw_window.intersection(full_window)
+    try:
+        clipped_window = raw_window.intersection(full_window)
+    except WindowError:
+        return Window(0, 0, 0, 0)
     clipped_window = clipped_window.round_offsets().round_lengths()
     return clipped_window
 

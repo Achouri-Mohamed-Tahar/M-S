@@ -7,6 +7,7 @@ from typing import Tuple
 import matplotlib.pyplot as plt
 import numpy as np
 import rasterio
+from rasterio.errors import WindowError
 from rasterio.windows import Window, from_bounds
 
 from .data_handling import geographic_bbox
@@ -22,7 +23,11 @@ def _plot_window(
     left, bottom, right, top = geographic_bbox(center_lat, center_lon, radius_km)
     raw_window = from_bounds(left, bottom, right, top, dataset.transform)
     full_window = Window(0, 0, dataset.width, dataset.height)
-    return raw_window.intersection(full_window).round_offsets().round_lengths()
+    try:
+        clipped = raw_window.intersection(full_window)
+    except WindowError:
+        return Window(0, 0, 0, 0)
+    return clipped.round_offsets().round_lengths()
 
 
 def circle_lonlat(

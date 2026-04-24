@@ -48,6 +48,11 @@ def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
 
+    if not (-90.0 <= args.latitude <= 90.0):
+        parser.error("--latitude must be between -90 and 90.")
+    if not (-180.0 <= args.longitude <= 180.0):
+        parser.error("--longitude must be between -180 and 180.")
+
     simulation_input = SimulationInput(
         yield_value=args.yield_value,
         yield_unit=args.yield_unit,
@@ -68,7 +73,12 @@ def main() -> None:
     save_result_json(result, json_output_path)
 
     map_output_path = os.path.join(args.out_dir, "impact_map.png")
-    plot_population_and_zones(result, args.population_raster, map_output_path)
+    map_created = False
+    try:
+        plot_population_and_zones(result, args.population_raster, map_output_path)
+        map_created = True
+    except ValueError as exc:
+        print(f"Static map skipped: {exc}")
 
     if args.save_folium:
         folium_output_path = os.path.join(args.out_dir, "impact_map.html")
@@ -80,7 +90,8 @@ def main() -> None:
     print(f"Total affected population: {result.total_affected_population:,.0f}")
     print(f"Estimated casualties: {result.total_estimated_casualties:,.0f}")
     print(f"Saved JSON: {json_output_path}")
-    print(f"Saved static map: {map_output_path}")
+    if map_created:
+        print(f"Saved static map: {map_output_path}")
 
 
 if __name__ == "__main__":
