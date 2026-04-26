@@ -44,6 +44,30 @@ M&S/
    - `impact_map.png`
    - `impact_map.html` (optional, when `--save-folium` is used)
 
+## Desktop GUI
+Run the interactive interface:
+- `python gui_app.py`
+
+GUI features:
+- Input Control Panel:
+   - yield value and unit (`kt` or `mt`), detonation latitude/longitude, optional altitude
+   - input validation with realistic ranges
+- Simulation Control Buttons:
+   - Start / Run, Pause, Resume, Step Forward
+   - bonus Reset and Export Results
+- Output Display Panel:
+   - total affected population, estimated casualties, frame/progress
+   - structured table with zone radii, zone population, and casualties
+- Visualization Panel:
+   - population-density heatmap around the detonation point
+   - animated concentric blast/thermal circles
+- Temporal Evolution Panel:
+   - frame-based evolution of effect radii
+   - updates for both automatic run and manual step mode
+- Bonus controls:
+   - toggle visibility of individual blast zones
+   - export results to JSON or CSV
+
 ## Input Data
 Use GeoTIFF population products such as WorldPop or NASA SEDAC Gridded Population of the World. The model supports:
 - `count`: pixel values are people per cell,
